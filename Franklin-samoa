@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>International Partners Connection — Pay KES 5,000</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#f4f6f8;color:#111;margin:0;padding:28px}
+  .card{max-width:720px;margin:32px auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+  h1{margin:0 0 6px;font-size:22px}
+  p.muted{color:#556;margin:0 0 18px}
+  .fee{background:#fff4f0;border-left:4px solid #ff7a59;padding:12px;margin:12px 0;border-radius:8px}
+  ol{margin:14px 0;padding-left:22px}
+  .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+  .btn-primary{background:#1d6efd;color:white}
+  .btn-ghost{border:1px solid #d6d8dc;color:#222;background:transparent}
+  label{display:block;margin-top:12px;font-weight:600}
+  input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;margin-top:6px}
+  .small{font-size:13px;color:#6b7280}
+  footer{margin-top:18px;font-size:13px;color:#6b7280}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Connect to International Partners</h1>
+    <p class="muted">Join our network and be matched with verified international partners.  
+    A one-time connection fee is required to process and verify your application.</p>
+
+    <div class="fee">
+      <strong>Connection fee:</strong> <span style="font-size:18px">KES 5,000</span><br>
+      <span class="small">Pay securely via PayPal using the email shown below, then confirm your payment.</span>
+    </div>
+
+    <label>How to pay</label>
+    <ol>
+      <li>Go to <a href="https://www.paypal.com/" target="_blank">PayPal</a> (or open the app).</li>
+      <li>Send <strong>KES 5,000</strong> to this PayPal email:  
+          <strong id="payEmail">frankieolunga@gmail.com</strong></li>
+      <li>In the note/message, include: <em>Your Full Name — Country</em></li>
+    </ol>
+
+    <label for="fullname">Your full name</label>
+    <input id="fullname" placeholder="Jane Doe">
+
+    <label for="email">Your email</label>
+    <input id="email" placeholder="you@example.com">
+
+    <label for="country">Your country</label>
+    <input id="country" placeholder="Kenya">
+
+    <p class="small">After paying, click “I have paid — Confirm payment”.  
+    This will open an email where you can attach your PayPal payment receipt for faster verification.</p>
+
+    <div style="margin-top:12px">
+      <!-- Confirmation email goes here (you can use same PayPal email or another) -->
+      <a class="btn btn-primary" id="paidBtn"
+         href="mailto:frankieolunga@gmail.com?subject=Payment%20Confirmation&body=Hello%2C%0A%0AI%20have%20paid%20KES%205%2C000%20via%20PayPal%20for%20connection.%0A%0AName%3A%20%0AEmail%3A%20%0ACountry%3A%20%0APayPal%20Transaction%20ID%3A%20%0A%0AThank%20you.">
+         I have paid — Confirm payment
+      </a>
+      <a class="btn btn-ghost" id="copyEmail" href="#" style="margin-left:10px">Copy PayPal email</a>
+    </div>
+
+    <footer>
+      ⚠️ Ensure applicants attach their PayPal payment receipt.  
+      Be transparent about what the KES 5,000 covers before connecting them to partners.
+    </footer>
+  </div>
+
+<script>
+  // Payment email
+  const payEmail = 'frankieolunga@gmail.com';
+  document.getElementById('payEmail').textContent = payEmail;
+
+  // Copy email to clipboard
+  document.getElementById('copyEmail').addEventListener('click', (e)=>{
+    e.preventDefault();
+    navigator.clipboard?.writeText(payEmail).then(()=>{
+      alert('PayPal email copied: ' + payEmail);
+    }).catch(()=> alert('Copy failed — copy manually.'));
+  });
+
+  // Update confirmation email body with user details
+  document.getElementById('paidBtn').addEventListener('click',(e)=>{
+    const name = encodeURIComponent(document.getElementById('fullname').value || '');
+    const email = encodeURIComponent(document.getElementById('email').value || '');
+    const country = encodeURIComponent(document.getElementById('country').value || '');
+    const body = `Hello,%0A%0AI have paid KES 5,000 via PayPal for the international connection.%0A%0AName: ${name}%0AEmail: ${email}%0ACountry: ${country}%0APayPal Transaction ID: %0A%0AThank you.`;
+    e.currentTarget.href = `mailto:${payEmail}?subject=Payment%20Confirmation&body=${body}`;
+  });
+</script>
+</body>
+</html>
